@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Kursah.Core.ViewModelBase" Collapsed="true">
+    <Position X="11.25" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAgAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Core\ViewModelBase.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursah.Data.Repositories.BaseRepository&lt;T&gt;" Collapsed="true">
+    <Position X="0.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUAAAAAAAAABEIACAgAJAEAAAAAAAgAAAAAAAAAIAA=</HashCode>
+      <FileName>Data\Repositories\BaseRepository.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursah.Data.Repositories.IncidentRepository" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Data\Repositories\IncidentRepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Data.Repositories.RouteRepository" Collapsed="true">
+    <Position X="6.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Data\Repositories\RouteRepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Data.Repositories.TenantRepository" Collapsed="true">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Data\Repositories\TenantRepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Data.Repositories.TramRepository" Collapsed="true">
+    <Position X="5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAAAAAACAAAAAAAAAAAAAAAAgAAAAAACAA=</HashCode>
+      <FileName>Data\Repositories\TramRepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Data.Repositories.TramScheduleRepository" Collapsed="true">
+    <Position X="9" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Data\Repositories\TramScheduleRepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Models.Incident" Collapsed="true">
+    <Position X="5.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgCAgAAABAgwAAEAABCBAAAIAAAAECIBAAAAAAAABA=</HashCode>
+      <FileName>Models\Incident.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursah.Models.ReportItem" Collapsed="true">
+    <Position X="3" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAAAAAgAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Models\ReportItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Models.RouteModel" Collapsed="true">
+    <Position X="10.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAGAAAAAQAgAAAEAABAAAAAAAAAAAAAABAAAAAAABA=</HashCode>
+      <FileName>Models\RouteModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Models.Tenant" Collapsed="true">
+    <Position X="13.75" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAByAAAQAAAAAAAAAABARAIAAEAABAAAAAAAAgAAABA=</HashCode>
+      <FileName>Models\Tenant.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.Models.Tram" Collapsed="true">
+    <Position X="14" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAASAAAIBEQAQIAAAMJBBAQDAAAAAEAADAIgAAgFYBA=</HashCode>
+      <FileName>Models\Tram.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursah.ViewModels.AddEditScheduleViewModel" Collapsed="true">
+    <Position X="7.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UAACAAAAAAQABAIAAAAEAACCIEAgAAAAAAAQAAAEAAg=</HashCode>
+      <FileName>ViewModels\AddEditScheduleViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.AddEditIncidentViewModel" Collapsed="true">
+    <Position X="5.25" Y="5" Width="1.5" />
+    <InheritanceLine Type="Kursah.Core.ViewModelBase" FixedToPoint="true">
+      <Path>
+        <Point X="12" Y="1.562" />
+        <Point X="12" Y="2.5" />
+        <Point X="6.083" Y="2.5" Type="JumpStart" />
+        <Point X="5.917" Y="2.5" Type="JumpEnd" />
+        <Point X="5.05" Y="2.5" />
+        <Point X="5.05" Y="4.625" />
+        <Point X="5.25" Y="4.625" />
+        <Point X="5.25" Y="5" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>UAACAgAAAAQAQAAAACAgAAAAAEAAAAQhAAAQAACFAAg=</HashCode>
+      <FileName>ViewModels\AddEditIncidentViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.AddEditTenantViewModel" Collapsed="true">
+    <Position X="9.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UAAAAgAAAAQAAAAAAAAAAAAAAAAAAAAAAAAQAAAEAAA=</HashCode>
+      <FileName>ViewModels\AddEditTenantViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.AddEditTramViewModel" Collapsed="true">
+    <Position X="5.5" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UAAAAgAAAAUAhAIAAAAAAAAAAAAAEAUAAEAwgAAEIAA=</HashCode>
+      <FileName>ViewModels\AddEditTramViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.AddIncidentViewModel" Collapsed="true">
+    <Position X="7.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UAAEAgAAAAQAAAAAAAAAAAAAAEAgAAQAAAgAAACEAAg=</HashCode>
+      <FileName>ViewModels\AddIncidentViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.AddRouteViewModel" Collapsed="true">
+    <Position X="3" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UAAAAgAAAAQAAAAAAEAAAAAAAAAAAAAAAAAQAAAEAAA=</HashCode>
+      <FileName>ViewModels\AddRouteViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.AssignRouteViewModel" Collapsed="true">
+    <Position X="0.75" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAQAAJAAAAEAAAAAAgEAABAEABAgAgACABAA=</HashCode>
+      <FileName>ViewModels\AssignRouteViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.IncidentsViewModel" Collapsed="true">
+    <Position X="13.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AhABIAAAEAAAQAAAAIEAAAAAAAAAAAAAAAAAAAABGAI=</HashCode>
+      <FileName>ViewModels\IncidentsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.MainViewModel" Collapsed="true">
+    <Position X="2.75" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACgQAECCAQAAAUAgAEAGhICCAADAAAEBAAAABABAII=</HashCode>
+      <FileName>ViewModels\MainViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.MonitoringViewModel" Collapsed="true">
+    <Position X="14" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAABQAAAAAAAAAQAAAAAAAAAAACAAgAAAAAAAA=</HashCode>
+      <FileName>ViewModels\MonitoringViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.RoutesViewModel" Collapsed="true">
+    <Position X="4.25" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAIBCCAAEAAgEAAAAAAAAEAAAAQgAARAAE=</HashCode>
+      <FileName>ViewModels\RoutesViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.ReportsViewModel" Collapsed="true">
+    <Position X="7.75" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAgAAAIAAIAIAAAAAAAAgAAAAAAAAAAAEAEABAAA=</HashCode>
+      <FileName>ViewModels\ReportsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.SchedulesViewModel" Collapsed="true">
+    <Position X="11.25" Y="9.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAIQAAQCACAIAAAAJEAAIAEAAAAAgAAgAgAARAAg=</HashCode>
+      <FileName>ViewModels\SchedulesViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.TenantsViewModel" Collapsed="true">
+    <Position X="12.25" Y="8.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>RAAAAACAAAEAAIAAAAAAAAgAAAAEAkiAAEABAAEAIRA=</HashCode>
+      <FileName>ViewModels\TenantsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Kursah.ViewModels.TramsViewModel" Collapsed="true">
+    <Position X="7" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIEACAAAQAAAAAAQAAAAAAAAEAAAAAAAAgCAACFAUA=</HashCode>
+      <FileName>ViewModels\TramsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

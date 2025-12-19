@@ -1,0 +1,82 @@
+﻿<Window x:Class="Kursah.Views.AssignRouteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodel="clr-namespace:Kursah.ViewModels"
+        mc:Ignorable="d"
+        Title="Назначить маршрут" Height="350" Width="450"
+        WindowStartupLocation="CenterScreen"
+        d:DataContext="{d:DesignInstance viewmodel:AssignRouteViewModel}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- трамвай -->
+            <RowDefinition Height="Auto"/>
+            <!-- маршрут -->
+            <RowDefinition Height="Auto"/>
+            <!-- подпись -->
+            <RowDefinition Height="Auto"/>
+            <!-- текущий маршрут -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <!-- кнопки -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Трамвай -->
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Text="Трамвай:"
+                   Margin="0,4"
+                   VerticalAlignment="Center"
+                   FontWeight="Bold"/>
+        <ComboBox Grid.Row="0" Grid.Column="1"
+                  ItemsSource="{Binding Trams}"
+                  DisplayMemberPath="Id"
+                  SelectedValuePath="Id"
+                  SelectedValue="{Binding SelectedTram, Mode=TwoWay}"
+                  Margin="5" Height="28"/>
+
+        <!-- Маршрут -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Text="Маршрут:"
+                   Margin="0,4"
+                   VerticalAlignment="Center"
+                   FontWeight="Bold"/>
+        <ComboBox Grid.Row="1" Grid.Column="1"
+                  ItemsSource="{Binding Routes}"
+                  DisplayMemberPath="RouteName"
+                  SelectedValue="{Binding SelectedRoute, Mode=TwoWay}"
+                  Margin="5" Height="28"/>
+
+        <!-- Подпись текущего маршрута -->
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2"
+                   Text="Текущий маршрут:"
+                   Margin="0,8,0,0"/>
+
+        <!-- Сам текущий маршрут -->
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2"
+                   Text="{Binding SelectedTram.Route.RouteName, FallbackValue='Не назначен'}"
+                   Foreground="Gray"
+                   Margin="5,2,0,10"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <Button Content="Назначить"
+                    Command="{Binding AssignCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Width="110" Margin="0,0,10,0" IsDefault="True"/>
+            <Button Content="Отмена"
+                    Command="{Binding CancelCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Width="110" Margin="0,0,10,0" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

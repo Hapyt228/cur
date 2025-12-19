@@ -1,0 +1,103 @@
+<UserControl x:Class="Kursah.Views.MonitoringView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Легенда -->
+            <ItemsControl Grid.Column="0"
+                          VerticalAlignment="Center"
+                          ItemsSource="{Binding MapRoutes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <Rectangle Width="18" Height="8"
+                                       RadiusX="4" RadiusY="4"
+                                       Fill="{Binding Color}"
+                                       Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding Name}"
+                                       Foreground="#FF555555"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Заголовок -->
+            <Border Grid.Column="1"
+                    Background="#E0E8F5"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Padding="14,6"
+                    Margin="20,0,0,0"
+                    CornerRadius="6">
+                <TextBlock Text="СХЕМА МАРШРУТОВ"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#1F3A93"/>
+            </Border>
+        </Grid>
+
+        <!-- Карта -->
+        <Border Grid.Row="1"
+        Background="#FFF9FAFB"
+        CornerRadius="12"
+        BorderBrush="#22000000"
+        BorderThickness="1"
+        SnapsToDevicePixels="True">
+            <Border.Effect>
+                <DropShadowEffect Color="#55000000"
+                          BlurRadius="14"
+                          ShadowDepth="3"
+                          Opacity="0.5"/>
+            </Border.Effect>
+
+            <Grid x:Name="MapContainer">
+                <Grid.Background>
+                    <DrawingBrush TileMode="Tile"
+                                  Viewport="0,0,40,40"
+                                  ViewportUnits="Absolute"
+                                  Viewbox="0,0,40,40"
+                                  ViewboxUnits="Absolute">
+                        <DrawingBrush.Drawing>
+                            <GeometryDrawing Brush="#FFF9FAFB">
+                                <GeometryDrawing.Pen>
+                                    <Pen Thickness="0.5" Brush="#FFE0E0E0"/>
+                                </GeometryDrawing.Pen>
+                                <GeometryDrawing.Geometry>
+                                    <GeometryGroup>
+                                        <LineGeometry StartPoint="0,0" EndPoint="40,0"/>
+                                        <LineGeometry StartPoint="0,0" EndPoint="0,40"/>
+                                    </GeometryGroup>
+                                </GeometryDrawing.Geometry>
+                            </GeometryDrawing>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+                </Grid.Background>
+
+                <Viewbox x:Name="MapViewbox"
+                 Stretch="Uniform"
+                 Margin="10">
+                    <Canvas x:Name="MapCanvas"
+                    Width="800"
+                    Height="500"
+                    Background="Transparent"/>
+                </Viewbox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,91 @@
+﻿<Window x:Class="Kursah.Views.AddEditTenantWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}" Height="380" Width="450"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- ФИО -->
+            <RowDefinition Height="Auto"/>
+            <!-- стаж -->
+            <RowDefinition Height="Auto"/>
+            <!-- контакты -->
+            <RowDefinition Height="*"/>
+            <!-- примечания -->
+            <RowDefinition Height="Auto"/>
+            <!-- кнопки -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ФИО машиниста -->
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Text="ФИО машиниста:"
+                   VerticalAlignment="Center"
+                   Margin="0,4"/>
+        <TextBox x:Name="NameTextBox"
+                 Grid.Row="0" Grid.Column="1"
+                 Text="{Binding Tenant.TenantName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                 PreviewTextInput="LettersOnly"
+                 Margin="5" Height="28"/>
+
+        <!-- Стаж -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Text="Стаж (лет):"
+                   VerticalAlignment="Center"
+                   Margin="0,4"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Text="{Binding Tenant.ExperienceYears, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="5" Height="28"/>
+
+        <!-- Контакты -->
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Text="Контакты:"
+                   VerticalAlignment="Center"
+                   Margin="0,4"/>
+        <TextBox x:Name="ContactTextBox"
+                 Grid.Row="2" Grid.Column="1"
+                 Text="{Binding Tenant.ContactInfo, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                 PreviewTextInput="DigitsOnly"
+                 Margin="5" Height="28"/>
+
+        <!-- Примечания -->
+        <TextBlock Grid.Row="3" Grid.Column="0"
+                   Text="Примечания:"
+                   VerticalAlignment="Top"
+                   Margin="0,8,0,0"/>
+        <TextBox Grid.Row="3" Grid.Column="1"
+                 Text="{Binding Tenant.Notes, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                 Margin="5"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Content="Сохранить" Width="100" Margin="0,0,10,0"
+                    IsDefault="True"
+                    Command="{Binding SaveCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"/>
+
+            <Button Content="Отмена" Width="100" Margin="0,0,10,0"
+                    IsCancel="True"
+                    Command="{Binding CancelCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"/>
+
+        </StackPanel>
+    </Grid>
+</Window>

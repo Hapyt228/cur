@@ -1,0 +1,205 @@
+﻿<Window x:Class="Kursah.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewmodel="clr-namespace:Kursah.ViewModels"
+        xmlns:view="clr-namespace:Kursah.Views"
+        Title="Kursah - Диспетчер Трамваев" Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+
+        <DataTemplate DataType="{x:Type viewmodel:MonitoringViewModel}">
+            <view:MonitoringView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodel:SchedulesViewModel}">
+            <view:SchedulesView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodel:RoutesViewModel}">
+            <view:RoutesView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodel:TenantsViewModel}">
+            <view:TenantsView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodel:TramsViewModel}">
+            <view:TramsView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodel:IncidentsViewModel}">
+            <view:IncidentsView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodel:ReportsViewModel}">
+            <view:ReportsView />
+        </DataTemplate>
+
+        <DataTemplate x:Key="AppLogoTemplate">
+            <Viewbox Width="90" Height="90">
+                <Grid>
+                    <Rectangle Fill="#FF1976D2"
+                       RadiusX="10" RadiusY="10"/>
+
+
+                    <Image Source="/tram.png"
+                   Stretch="Uniform"
+                   Margin="11"/>
+                </Grid>
+            </Viewbox>
+        </DataTemplate>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+    
+    
+    
+
+    <Grid Background="#FFF5F5F5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левое меню -->
+        <StackPanel Grid.Column="0" Background="#FF333333">
+            <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="10,20,10,20">
+                <ContentControl ContentTemplate="{StaticResource AppLogoTemplate}"
+                            Margin="0,0,8,0"/>
+                <TextBlock Text="Курсач"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Separator Margin="10,0"/>
+
+            <Button Content="Главное меню"
+        Command="{Binding ShowDashboardViewCommand}"
+        Margin="10,10,10,0"/>
+
+
+            <Button Content="Мониторинг движения"
+                Command="{Binding ShowMonitoringViewCommand}"
+                Margin="10,10,10,0"/>
+
+            <Button Content="Маршруты"
+                Command="{Binding ShowRoutesViewCommand}"
+                Margin="10,5,10,0"/>
+
+            <Button Content="Расписание"
+                Command="{Binding ShowSchedulesViewCommand}"
+                Margin="10,5,10,10"/>
+
+            <StackPanel Margin="10,5,10,0"
+                    Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Администрирование"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Margin="0,0,0,5"/>
+
+                <Button Content="Учет машинистов"
+                    Command="{Binding ShowTenantsViewCommand}"
+                    Margin="0,0,0,5"/>
+
+                <Button Content="Учет трамваев"
+                    Command="{Binding ShowTramsViewCommand}"
+                    Margin="0,0,0,5"/>
+
+                <Button Content="Учет инцидентов"
+                    Command="{Binding ShowIncidentsViewCommand}"
+                    Margin="0,0,0,5"/>
+
+                <Button Content="Отчеты"
+                    Command="{Binding ShowReportsViewCommand}"
+                     Margin="0,0,0,5"/>
+
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            
+
+            <!-- ГЛАВНЫЙ ЭКРАН -->
+            <Grid Grid.Row="1">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsOnDashboard}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="{Binding WelcomeText}"
+           FontSize="28"
+           FontWeight="Bold"
+           HorizontalAlignment="Center"
+           Margin="0,0,0,10"/>
+
+
+                    <TextBlock Text="{Binding SubWelcomeText}"
+           FontSize="16"
+           HorizontalAlignment="Center"
+           TextAlignment="Center"
+           Margin="0,0,0,20"/>
+
+                    <Button Content="Войти как администратор"
+        Width="220"
+        Height="40"
+        Command="{Binding LoginAsAdminCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <!-- по умолчанию скрыта -->
+                                <Setter Property="Visibility" Value="Collapsed"/>
+
+                                <Style.Triggers>
+                                    <!-- показываем только на дашборде и если не админ -->
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding IsOnDashboard}" Value="True"/>
+                                            <Condition Binding="{Binding IsAdmin}" Value="False"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+
+
+
+                </StackPanel>
+            </Grid>
+
+            <!-- ОСНОВНОЙ КОНТЕНТ -->
+            <ContentControl Grid.Row="1"
+                    Content="{Binding CurrentView}">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsOnDashboard}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </Grid>
+
+</Window>

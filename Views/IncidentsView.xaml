@@ -1,0 +1,74 @@
+﻿<UserControl x:Class="Kursah.Views.IncidentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Margin="10,10,10,5"
+                    VerticalAlignment="Center">
+
+            <StackPanel Orientation="Horizontal"
+                        Visibility="{Binding DataContext.IsAdmin,
+                                             RelativeSource={RelativeSource AncestorType=Window},
+                                             Converter={StaticResource BoolToVis}}">
+
+                <TextBlock Text="Учет инцидентов" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,20,0"/>
+
+                <Button Content="Добавить инцидент"
+                        Command="{Binding AddIncidentCommand}"
+                        Margin="0,0,10,0"
+                        Padding="10,5"/>
+
+                <Button Content="Редактировать"
+                        Command="{Binding EditIncidentCommand}"
+                        Margin="0,0,10,0"
+                        Padding="10,5"/>
+
+                <Button Content="Удалить"
+                        Command="{Binding DeleteIncidentCommand}"
+                        Padding="10,5" Margin="0,0,10,0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Таблица -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Incidents}"
+                  SelectedItem="{Binding SelectedIncident}" 
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Margin="10,0,10,10"
+                  AlternatingRowBackground="#FFEFEFEF">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
+                <DataGridTextColumn Header="Дата и время"
+                                    Binding="{Binding IncidentDate, StringFormat='dd.MM.yyyy HH:mm', ConverterCulture='ru-RU'}"
+                                    Width="Auto"/>
+                <DataGridTextColumn Header="№ трамвая" Binding="{Binding Tram.TramNumber}" Width="Auto"/>
+                <DataGridTextColumn Header="Машинист"
+                                    Binding="{Binding DriverName}"
+                                    Width="Auto"/>
+                <DataGridTextColumn Header="Критичность" Binding="{Binding Criticality}" Width="Auto"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="3*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
